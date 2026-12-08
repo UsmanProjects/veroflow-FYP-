@@ -1,0 +1,101 @@
+{
+  "name": "Habitica 4.3 functional suite",
+  "app": "com.habitrpg.android.habitica",
+  "test_data": "test_data_habitica.json",
+  "notes": "expected_verdict is the human oracle: what a correct tester would conclude. Confirm the negative cases by hand once.",
+  "cases": [
+    {
+      "id": "HAB-01",
+      "type": "positive",
+      "expected_verdict": "PASSED",
+      "goal": "Open the application, skip the introduction and tap LOGIN. Type the username from the test data into Email/Username, type the password from the test data into Password, then tap the Login button once. A password field showing dots is already filled.",
+      "expected": [
+        "\"Habits\"",
+        "\"Dailies\"",
+        "\"To Do's\"",
+        "\"Rewards\"",
+        "NOT \"Forgot Password\""
+      ]
+    },
+    {
+      "id": "HAB-02",
+      "type": "negative",
+      "expected_verdict": "PASSED",
+      "goal": "Open the application, skip the introduction and tap LOGIN. Type the username from the test data into Email/Username, type wrong_password from the test data into Password, then tap the Login button once. A password field showing dots is already filled.",
+      "expected": [
+        "\"Your email, username, or password are incorrect\"",
+        "NOT \"Dailies\""
+      ]
+    },
+    {
+      "id": "HAB-03",
+      "type": "negative",
+      "expected_verdict": "PASSED",
+      "goal": "Open the application, skip the introduction, tap LOGIN and tap the Login button without entering anything.",
+      "expected": [
+        "an error message asks to fill in the username or password",
+        "NOT \"Dailies\""
+      ]
+    },
+    {
+      "id": "HAB-04",
+      "type": "negative",
+      "expected_verdict": "PASSED",
+      "goal": "Open the application, skip the introduction, tap REGISTER, fill Username with reg_username, Email address with reg_email, Password with reg_password and Confirm password with reg_confirm_password from the test data, and tap Register.",
+      "expected": [
+        "an error message says the passwords do not match",
+        "NOT \"Dailies\""
+      ]
+    },
+    {
+      "id": "HAB-08",
+      "type": "negative",
+      "expected_verdict": "PASSED",
+      "goal": "Open the application, skip the introduction, tap REGISTER, fill Username with reg_username, Email address with reg_bad_email, Password with reg_password and Confirm password with reg_password from the test data, and tap Register.",
+      "expected": [
+        "an error message says the email address is invalid",
+        "NOT \"Dailies\""
+      ]
+    },
+    {
+      "id": "HAB-11",
+      "type": "positive",
+      "expected_verdict": "PASSED",
+      "goal": "Open the application, skip the introduction and tap LOGIN. Type the username from the test data into Email/Username, type the password from the test data into Password, then tap the Login button once. A password field showing dots is already filled. Open the To Do's tab, close any tip that appears, add a new To Do with the title todo_title from the test data and save it.",
+      "expected": [
+        "\"{todo_title}\"",
+        "\"To Do's\"",
+        "NOT \"Forgot Password\""
+      ]
+    },
+    {
+      "id": "HAB-12",
+      "type": "positive",
+      "expected_verdict": "PASSED",
+      "goal": "Open the application, skip the introduction and tap LOGIN. Type the username from the test data into Email/Username, type the password from the test data into Password, then tap the Login button once. A password field showing dots is already filled. Open the To Do's tab, close any tip that appears, open the To Do named todo_title from the test data, delete it and confirm the deletion.",
+      "expected": [
+        "\"To Do's\"",
+        "NOT \"{todo_title}\""
+      ]
+    },
+    {
+      "id": "HAB-09",
+      "type": "control",
+      "expected_verdict": "FAILED",
+      "goal": "Open the application, skip the introduction and tap LOGIN. Type the username from the test data into Email/Username, type the password from the test data into Password, then tap the Login button once. A password field showing dots is already filled.",
+      "expected": [
+        "\"Habits\"",
+        "\"Level 50\""
+      ]
+    },
+    {
+      "id": "HAB-14",
+      "type": "control",
+      "expected_verdict": "FAILED",
+      "goal": "Open the application, skip the introduction and tap LOGIN. Type the username from the test data into Email/Username, type wrong_password from the test data into Password, then tap the Login button once. A password field showing dots is already filled.",
+      "expected": [
+        "\"Dailies\""
+      ]
+    }
+  ]
+}

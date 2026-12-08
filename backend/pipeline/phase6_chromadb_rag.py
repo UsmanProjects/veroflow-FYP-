@@ -1,3 +1,4 @@
+import os
 import chromadb
 
 # This creates a database folder on disk — it remembers data between runs
@@ -10,7 +11,7 @@ collection = client.get_or_create_collection(
 )
 
 
-def find_similar_screen(vector: list, threshold: float = 0.85):
+def find_similar_screen(vector: list, threshold: float = float(os.environ.get("VEROFLOW_SIM_THRESHOLD", "0.85"))):
     """
     Searches ChromaDB for a screen similar to the given vector.
     Returns stored screen data if a close match is found, otherwise None.

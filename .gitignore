@@ -33,3 +33,10 @@ veroflow-dashboard/.next/
 backend/storage/runs/
 backend/storage/chroma_data/
 backend/storage/apks/
+backend/test_data.json
+backend/test_data_veroshop.json
+backend/test_data_habitica.json
+backend/storage/suites/
+backup_before_fyp2_*/
+backend/llm_env.sh
+.env

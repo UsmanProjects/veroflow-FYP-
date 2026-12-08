@@ -1,0 +1,50 @@
+{
+  "name": "VeroShop functional suite",
+  "app": "VeroShop (app-debug.apk)",
+  "test_data": "test_data_veroshop.json",
+  "notes": "NEG-01 expects FAILED because VeroShop accepted a wrong password when tested by hand (a real defect). Re-check by hand before the study.",
+  "cases": [
+    {
+      "id": "FLOW-01",
+      "type": "positive",
+      "expected_verdict": "PASSED",
+      "goal": "Open the application and log in with the email and password from the test data. Search for Pizza, open Pepperoni Feast, set the quantity to 2, add it to the cart, open the cart and go to checkout. Fill Delivery Address, City and ZIP Code with delivery_address, city and zip_code from the test data, keep Cash on Delivery, and tap Place Order.",
+      "expected": [
+        "\"Order Placed!\"",
+        "\"Your order has been successfully placed.\"",
+        "\"Order ID\"",
+        "NOT \"Sign in to your account\""
+      ]
+    },
+    {
+      "id": "CHK-01",
+      "type": "negative",
+      "expected_verdict": "PASSED",
+      "goal": "Open the application and log in with the email and password from the test data. Add Pepperoni Feast to the cart, open the cart, go to checkout, leave Delivery Address, City and ZIP Code empty and tap Place Order.",
+      "expected": [
+        "\"This field is required\"",
+        "NOT \"Order Placed!\""
+      ]
+    },
+    {
+      "id": "NEG-01",
+      "type": "negative",
+      "expected_verdict": "FAILED",
+      "goal": "Open the application and log in with the email and wrong_password from the test data.",
+      "expected": [
+        "\"Welcome Back\"",
+        "NOT \"Featured Products\""
+      ]
+    },
+    {
+      "id": "CTRL-01",
+      "type": "control",
+      "expected_verdict": "FAILED",
+      "goal": "Open the application and log in with the email and password from the test data. Search for Pizza and open Margherita Pizza.",
+      "expected": [
+        "\"Margherita Pizza\"",
+        "\"Free Delivery Today\""
+      ]
+    }
+  ]
+}
